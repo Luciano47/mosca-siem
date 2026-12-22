@@ -50,3 +50,14 @@ alerta no SIEM, com painel.
 python3 pipeline_seguranca.py
 python3 testar_pipeline_100.py  # prova: 100/100
 ```
+
+## Rodando dentro do SIEM
+
+`dentro_do_siem.py`: o SIEM hospeda os 25 programas de segurança e executa
+cada um dentro dele, recebendo o evento na hora e bloqueando IP grave no
+firewall embutido.
+
+```bash
+python3 dentro_do_siem.py
+python3 testar_dentro_100.py  # prova: 100/100
+```
