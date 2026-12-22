@@ -26,3 +26,27 @@ não substitui um SIEM corporativo (Wazuh/Splunk) em produção.
 
 Estudantes e universidades podem usar, estudar e adaptar este projeto em
 aulas e trabalhos, sob a licença MIT. Issues e pull requests são bem-vindos.
+
+## Outros programas no SIEM
+
+`adaptadores.py` liga 25 programas de segurança (phishing, Varejeira, Fecha Portas,
+Instalador, Wi-Fi, logs, IoT, Nuvem, Hospital, Energia, Mosca Linux,
+Proteção Celular, Vite, Guardião, Armadilha, Fortaleza, Cofre, senha
+vazada, backup, automação, MoscaScan, País Digital, Morfeu, Anti-Hacker,
+Vapor Barato, Mosca Firewall) mandando eventos para a Mosca SIEM.
+
+```bash
+python3 adaptadores.py
+python3 testar_adaptadores_100.py  # prova: 100/100
+```
+
+## Pipeline completo
+
+`pipeline_seguranca.py`: programas de segurança -> Mosca Firewall -> Mosca
+SIEM. Evento grave (severidade 80+) bloqueia o IP no firewall e vira
+alerta no SIEM, com painel.
+
+```bash
+python3 pipeline_seguranca.py
+python3 testar_pipeline_100.py  # prova: 100/100
+```
